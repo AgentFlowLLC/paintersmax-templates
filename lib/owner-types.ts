@@ -22,7 +22,7 @@ export interface Painter {
 
 export interface Customer {
   id: string
-  painter_id: string
+  client_id: string
   name: string
   email: string
   phone: string
@@ -33,7 +33,7 @@ export interface Customer {
 
 export interface Job {
   id: string
-  painter_id: string
+  client_id: string
   customer_id: string
   title: string
   description?: string
@@ -52,7 +52,7 @@ export interface LineItem {
 
 export interface Quote {
   id: string
-  painter_id: string
+  client_id: string
   customer_id: string
   job_id?: string
   line_items: LineItem[]
@@ -66,7 +66,7 @@ export interface Quote {
 
 export interface Invoice {
   id: string
-  painter_id: string
+  client_id: string
   customer_id: string
   job_id?: string
   quote_id?: string
@@ -80,7 +80,7 @@ export interface Invoice {
 
 export interface Lead {
   id: string
-  painter_id: string
+  client_id: string
   name: string
   email?: string
   phone: string
@@ -96,7 +96,7 @@ export interface Lead {
 
 export interface CrewMember {
   id: string
-  painter_id: string
+  client_id: string
   name: string
   role: string
   phone: string

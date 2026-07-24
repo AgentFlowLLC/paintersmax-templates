@@ -9,7 +9,7 @@ function customerName(id: string) {
   return CUSTOMERS.find((c) => c.id === id)?.name ?? 'Unknown Customer'
 }
 
-export default function Dashboard({ navigate }: { navigate: (s: OwnerSection) => void }) {
+export default function Dashboard({ navigate, businessName }: { navigate: (s: OwnerSection) => void; businessName?: string }) {
   const activeJobs = JOBS.filter((j) => j.status === 'active').length
   const pendingQuotesTotal = QUOTES.filter((q) => q.status === 'sent' || q.status === 'draft').reduce((sum, q) => sum + q.total, 0)
   const outstandingTotal = INVOICES.filter((i) => i.status !== 'paid').reduce((sum, i) => sum + (i.amount_due - i.amount_paid), 0)
@@ -21,7 +21,7 @@ export default function Dashboard({ navigate }: { navigate: (s: OwnerSection) =>
 
   return (
     <div>
-      <SectionHeader eyebrow="Monday, June 23" title="Good morning, Rose City" subtitle="Here's what needs your attention today." />
+      <SectionHeader eyebrow="Monday, June 23" title={`Good morning, ${businessName ?? 'Rose City'}`} subtitle="Here's what needs your attention today." />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <StatCard label="Active Jobs" value={String(activeJobs)} sub={`${JOBS.length} total on the books`} />

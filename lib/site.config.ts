@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // SITE CONFIG — single source of truth for this painter-client's public site.
-// Swap this file (or, later, load it from Supabase by painter_id) and the
+// Swap this file (or, later, load it from Supabase by client_id) and the
 // entire homepage, service pages, and city pages re-render for a different
 // company with zero component changes. This is the mechanism described in
 // Blueprint Section 3A and Section 9 (Scaling & Versioning Strategy).

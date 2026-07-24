@@ -29,6 +29,7 @@ type Props = {
   active: OwnerSection
   setActive: (s: OwnerSection) => void
   onExit: () => void
+  businessName?: string
 }
 
 const NAV_ITEMS: { id: OwnerSection; label: string; icon: React.ElementType }[] = [
@@ -45,7 +46,7 @@ const NAV_ITEMS: { id: OwnerSection; label: string; icon: React.ElementType }[] 
 const DISPLAY = 'var(--font-space-grotesk)'
 const BODY = 'var(--font-inter)'
 
-export default function OwnerSidebar({ active, setActive, onExit }: Props) {
+export default function OwnerSidebar({ active, setActive, onExit, businessName }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const NavList = ({ onNavigate }: { onNavigate?: () => void }) => (
@@ -125,7 +126,7 @@ export default function OwnerSidebar({ active, setActive, onExit }: Props) {
             PaintersMax
           </p>
           <h1 className="text-lg font-bold leading-tight" style={{ fontFamily: DISPLAY, color: '#ffffff' }}>
-            Rose City Painters
+            {businessName ?? 'Rose City Painters'}
           </h1>
           {/* Tick-mark rule — measuring-tape motif, the Owner Portal's signature detail */}
           <div

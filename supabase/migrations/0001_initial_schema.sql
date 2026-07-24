@@ -1,0 +1,26 @@
+-- ═════════════════════════════════════════════════════════════════════════
+-- 0001_initial_schema.sql
+--
+-- PLACEHOLDER / SOURCE-OF-TRUTH STUB
+--
+-- This file exists to mark where the initial schema migration belongs in
+-- version control. The actual schema (16 tables, RLS policies, and the
+-- auth_client_id() helper) has already been run directly against the live
+-- Supabase project and is NOT reproduced here yet — the exact SQL needs to
+-- be pasted in from the project owner to guarantee this file matches what
+-- is actually live, rather than a guessed reconstruction.
+--
+-- Tables covered by the live schema (to be filled in below):
+--   clients, crew, visitors, customers, leads, jobs, job_crew,
+--   calendar_events, quotes, invoices, receptionist_logs,
+--   marketing_campaigns, email_templates, automation_rules,
+--   communication_log, conversations
+--
+-- RLS: enabled on every table above, gated by an auth_client_id() helper
+-- function that checks both clients.user_id and crew.user_id against
+-- auth.uid().
+--
+-- TODO: replace this stub with the exact CREATE TABLE / RLS POLICY /
+-- FUNCTION statements that were run against the live project so this file
+-- is a faithful migration record.
+-- ═════════════════════════════════════════════════════════════════════════
