@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-playfair), 'Georgia', serif;
+  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+  --font-body: var(--font-inter), 'system-ui', sans-serif;
+
+  /* ── Heritage Color Palette ── */
+  --color-forest:        #1e3f20;
+  --color-forest-dark:   #142d16;
+  --color-forest-light:  #2d5c30;
+  --color-brick:         #8c2d19;
+  --color-brick-dark:    #631f11;
+  --color-brick-light:   #b03a22;
+  --color-cream:         #faf8f5;
+  --color-cream-dark:    #f0ece4;
+  --color-cream-darker:  #e4ddd1;
+  --color-slate:         #2c2c2c;
+  --color-slate-light:   #4a4a4a;
+  --color-slate-muted:   #7a7268;
+  --color-gold:          #c9a84c;
+  --color-gold-light:    #e0c170;
+  --color-warning:       #d97706;
+
+  /* ── Semantic Tokens ── */
+  --color-background:         var(--color-cream);
+  --color-foreground:         var(--color-slate);
+  --color-primary:            var(--color-forest);
+  --color-primary-foreground: var(--color-cream);
+  --color-secondary:          var(--color-brick);
+  --color-secondary-foreground: var(--color-cream);
+  --color-muted:              var(--color-cream-dark);
+  --color-muted-foreground:   var(--color-slate-muted);
+  --color-accent:             var(--color-gold);
+  --color-accent-foreground:  var(--color-forest-dark);
+  --color-card:               #ffffff;
+  --color-card-foreground:    var(--color-slate);
+  --color-border:             var(--color-cream-darker);
+  --color-input:              var(--color-cream-dark);
+  --color-ring:               var(--color-forest);
+
+  --radius-sm:  0.25rem;
+  --radius-md:  0.375rem;
+  --radius-lg:  0.5rem;
+  --radius-xl:  0.75rem;
+  --radius-2xl: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-slate);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-track {
+    background: var(--color-cream-darker);
+    height: 4px;
+    border-radius: 2px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    border: 2px solid var(--color-cream);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    margin-top: -7px;
+  }
+  input[type=range]::-moz-range-track {
+    background: var(--color-cream-darker);
+    height: 4px;
+    border-radius: 2px;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    border: 2px solid var(--color-cream);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  }
+}
+
+/* Ticker scroll animation */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker 22s linear infinite;
+}
+
+/* Pulse dot */
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+.pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+/* Map pin bounce */
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.pin-bounce { animation: pinBounce 2.4s ease-in-out infinite; }
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+
+/* Loading shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--color-cream-dark) 25%, var(--color-cream) 50%, var(--color-cream-dark) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
