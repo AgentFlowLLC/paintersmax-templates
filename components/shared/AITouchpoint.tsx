@@ -2,7 +2,21 @@
 
 import { useState, useRef } from 'react'
 import { Send, Loader2, MessageCircle, ChevronDown } from 'lucide-react'
-import { callAI } from '@/lib/ai-config'
+
+async function callAI(systemPrompt: string, userMessage: string): Promise<string> {
+  try {
+    const res = await fetch('/api/ai-touchpoint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ systemPrompt, userMessage }),
+    })
+    if (!res.ok) throw new Error('Request failed')
+    const data = await res.json()
+    return data.response ?? "Sorry, something went wrong — mind trying that again?"
+  } catch {
+    return "Sorry, something went wrong — mind trying that again?"
+  }
+}
 
 // Universal, theme-agnostic touchpoint — used on service pages, the
 // Customer Portal, and every future page in this template. Pass in your

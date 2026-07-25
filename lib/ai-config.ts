@@ -1,8 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // AI MODEL CONFIG — global settings for every AI call in the app.
 // Change a model string here and every feature that uses that tier switches.
-// Claude Code migration: move NEXT_PUBLIC_ keys to server-side env vars
-// and route all calls through app/api/ routes instead of direct browser calls.
+// Server-only: callAI() is invoked from app/api/ai-touchpoint/route.ts, never
+// imported into a 'use client' component. Keys below have no NEXT_PUBLIC_
+// prefix and must never be read from browser-side code.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const AI_CONFIG = {
@@ -17,13 +18,10 @@ export const AI_CONFIG = {
       gemini: 'gemini-2.0-flash',
     },
     maxTokens: 300,
-    // DEMO ONLY — every key below reads from NEXT_PUBLIC_ so it works in
-    // this browser-side demo. Claude Code will move all three server-side
-    // behind a single /api/chat route; the component interface won't change.
     apiKeys: {
-      anthropic: process.env.NEXT_PUBLIC_ANTHROPIC_API_KEY ?? '',
-      openai: process.env.NEXT_PUBLIC_OPENAI_API_KEY ?? '',
-      gemini: process.env.NEXT_PUBLIC_GEMINI_API_KEY ?? '',
+      anthropic: process.env.ANTHROPIC_API_KEY ?? '',
+      openai: process.env.OPENAI_API_KEY ?? '',
+      gemini: process.env.GEMINI_API_KEY ?? '',
     },
   },
 
@@ -63,7 +61,7 @@ export const AI_CONFIG = {
 async function callAnthropic(systemPrompt: string, messages: { role: 'user' | 'assistant'; content: string }[], key: string): Promise<string | null> {
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model: AI_CONFIG.runtime.models.anthropic, max_tokens: AI_CONFIG.runtime.maxTokens, system: systemPrompt, messages }),
   })
   if (!res.ok) return null
