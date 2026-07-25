@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Inter, Geist_Mono, Space_Grotesk, Fraunces } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/lib/site.config'
+import FeedbackWidget from '@/components/shared/FeedbackWidget'
 
 const playfairDisplay = Playfair_Display({
   variable: '--font-playfair',
@@ -69,6 +70,7 @@ export default function RootLayout({
     >
       <body className="antialiased" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>
         {children}
+        <FeedbackWidget />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

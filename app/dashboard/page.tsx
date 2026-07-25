@@ -1,6 +1,15 @@
 import { createClient } from '@/lib/supabase/server'
 import OwnerPortal from '@/components/owner/OwnerPortal'
 
+export type RecentFeedback = {
+  id: string
+  message: string
+  email: string | null
+  page_url: string | null
+  status: string
+  created_at: string
+}
+
 export default async function DashboardPage() {
   const supabase = await createClient()
 
@@ -39,5 +48,23 @@ export default async function DashboardPage() {
     }
   }
 
-  return <OwnerPortal businessName={businessName} />
+  // REAL (once 0002_site_feedback.sql has been applied): 5 most recent
+  // site_feedback rows, newest first. RLS (client_scoped_site_feedback)
+  // already scopes this to the owner's own client_id, so no explicit
+  // filter is needed here. Falls back to an empty list if the migration
+  // hasn't been applied yet (site_feedback doesn't exist) or the query
+  // otherwise fails.
+  let recentFeedback: RecentFeedback[] = []
+  if (user) {
+    const { data: feedback } = await supabase
+      .from('site_feedback')
+      .select('id, message, email, page_url, status, created_at')
+      .order('created_at', { ascending: false })
+      .limit(5)
+    if (feedback) {
+      recentFeedback = feedback
+    }
+  }
+
+  return <OwnerPortal businessName={businessName} recentFeedback={recentFeedback} />
 }

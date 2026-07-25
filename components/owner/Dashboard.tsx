@@ -1,15 +1,24 @@
 'use client'
 
-import { AlertTriangle, ArrowRight, Clock } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Clock, MessageSquare } from 'lucide-react'
 import { OWNER, SectionHeader, StatCard, StatusBadge, formatCurrency } from './OwnerUI'
 import { JOBS, QUOTES, INVOICES, LEADS, OWNER_CALENDAR_EVENTS, CUSTOMERS, RECEPTIONIST_LOGS } from '@/lib/owner-mock-data'
 import type { OwnerSection } from './OwnerSidebar'
+import type { RecentFeedback } from '@/app/dashboard/page'
 
 function customerName(id: string) {
   return CUSTOMERS.find((c) => c.id === id)?.name ?? 'Unknown Customer'
 }
 
-export default function Dashboard({ navigate, businessName }: { navigate: (s: OwnerSection) => void; businessName?: string }) {
+export default function Dashboard({
+  navigate,
+  businessName,
+  recentFeedback,
+}: {
+  navigate: (s: OwnerSection) => void
+  businessName?: string
+  recentFeedback?: RecentFeedback[]
+}) {
   const activeJobs = JOBS.filter((j) => j.status === 'active').length
   const pendingQuotesTotal = QUOTES.filter((q) => q.status === 'sent' || q.status === 'draft').reduce((sum, q) => sum + q.total, 0)
   const outstandingTotal = INVOICES.filter((i) => i.status !== 'paid').reduce((sum, i) => sum + (i.amount_due - i.amount_paid), 0)
@@ -89,6 +98,30 @@ export default function Dashboard({ navigate, businessName }: { navigate: (s: Ow
               <p className="text-sm" style={{ fontFamily: OWNER.body, color: OWNER.inkSoft }}>Nothing urgent — you're caught up.</p>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Recent Feedback — real, from site_feedback (RLS-scoped to this client_id) */}
+      <div className="mt-6 rounded-xl border p-5" style={{ backgroundColor: OWNER.card, borderColor: OWNER.border }}>
+        <h2 className="text-sm font-bold mb-4" style={{ fontFamily: OWNER.display, color: OWNER.ink }}>Recent Feedback</h2>
+        {(!recentFeedback || recentFeedback.length === 0) && (
+          <p className="text-sm" style={{ fontFamily: OWNER.body, color: OWNER.inkSoft }}>No feedback yet.</p>
+        )}
+        <div className="space-y-3">
+          {recentFeedback?.map((fb) => (
+            <div key={fb.id} className="flex items-start gap-3 pb-3 border-b last:border-0 last:pb-0" style={{ borderColor: OWNER.border }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: OWNER.accentSoft }}>
+                <MessageSquare size={15} color={OWNER.accent} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm" style={{ fontFamily: OWNER.body, color: OWNER.ink }}>{fb.message}</p>
+                <p className="text-xs mt-0.5" style={{ fontFamily: OWNER.body, color: OWNER.inkSoft }}>
+                  {fb.email ?? 'Anonymous'}{fb.page_url ? ` · ${fb.page_url}` : ''} · {new Date(fb.created_at).toLocaleString()}
+                </p>
+              </div>
+              <StatusBadge status={fb.status} />
+            </div>
+          ))}
         </div>
       </div>
     </div>

@@ -34,9 +34,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(redirectUrl)
   }
 
+  if (!user && request.nextUrl.pathname === '/portal') {
+    const redirectUrl = new URL('/portal/login', request.url)
+    return NextResponse.redirect(redirectUrl)
+  }
+
   return response
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*'],
+  matcher: ['/dashboard/:path*', '/portal'],
 }
