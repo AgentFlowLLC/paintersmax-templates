@@ -108,6 +108,8 @@ export default function Header({ onOwnerLogin, onSignIn }: { onOwnerLogin?: () =
               ['Project Showcase', '/gallery'],
               ['Financing', '/financing'],
               ['About', '/about'],
+              ['Contact', '/contact'],
+              ['Terms', '/terms'],
             ].map(([label, href]) => (
               <Link key={href} href={href} onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-semibold" style={{ fontFamily: FOUNDATION.body, color: FOUNDATION.ink }}>
                 {label}
