@@ -32,6 +32,11 @@ export interface CityConfig {
   intro: string
 }
 
+export interface BusinessHoursConfig {
+  day: string
+  hours: string
+}
+
 export interface OwnerConfig {
   name: string
   title: string
@@ -83,6 +88,12 @@ export const siteConfig = {
     { slug: 'custom-texture', title: 'Custom Texture', short: 'Knockdown, orange peel, and specialty wall finishes.', icon: 'Sparkles', priceRange: '$800 – $3,000' },
     { slug: 'custom-specialty-painting', title: 'Custom & Specialty Painting', short: 'Murals, faux finishes, and one-of-a-kind requests.', icon: 'Palette', priceRange: 'Quoted per project' },
   ] satisfies ServiceConfig[],
+
+  hours: [
+    { day: 'Monday – Friday', hours: '7:00 AM – 6:00 PM' },
+    { day: 'Saturday', hours: '8:00 AM – 2:00 PM' },
+    { day: 'Sunday', hours: 'Closed' },
+  ] satisfies BusinessHoursConfig[],
 
   cities: [
     { name: 'Tyler', slug: 'tyler', neighborhoods: ['Azalea District', 'Old City Park', 'Downtown Tyler'], intro: 'Our home base — proudly serving the Rose City for over twenty years.' },
